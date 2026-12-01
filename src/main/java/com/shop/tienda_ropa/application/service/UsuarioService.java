@@ -5,31 +5,31 @@ import java.util.List;
 
 import com.shop.tienda_ropa.domain.exception.RecursoNoEncontradoException;
 import com.shop.tienda_ropa.domain.exception.ReglaNegocioException;
-import com.shop.tienda_ropa.domain.model.Usuarios;
-import com.shop.tienda_ropa.domain.port.in.UsuariosUseCase;
-import com.shop.tienda_ropa.domain.port.out.UsuariosRepositoryPort;
+import com.shop.tienda_ropa.domain.model.Usuario;
+import com.shop.tienda_ropa.domain.port.in.UsuarioUseCase;
+import com.shop.tienda_ropa.domain.port.out.UsuarioRepositoryPort;
 
-public class UsuariosService implements UsuariosUseCase{
+public class UsuarioService implements UsuarioUseCase{
 
-    private UsuariosRepositoryPort repositoryPort;
+    private UsuarioRepositoryPort repositoryPort;
 
-    public UsuariosService(UsuariosRepositoryPort repositoryPort){
+    public UsuarioService(UsuarioRepositoryPort repositoryPort){
         this.repositoryPort=repositoryPort;
     }
 
     @Override 
-    public List<Usuarios> listar(){
+    public List<Usuario> listar(){
         return repositoryPort.buscarTodos();
     }
 
     @Override 
-    public Usuarios buscarPorId(Long id){
+    public Usuario buscarPorId(Long id){
         return repositoryPort.buscarPorId(id).
         orElseThrow(() -> new RecursoNoEncontradoException("no se encontro ningun usuario"));
     }
 
     @Override 
-    public  Usuarios guardar(Usuarios usuarios){
+    public  Usuario guardar(Usuario usuarios){
         boolean duplicada = usuarios.getId() == null
         ?repositoryPort.existePorDocumento(usuarios.getDocumento())
         :repositoryPort.existePorDocumentoExcluyendoId(usuarios.getDocumento(), usuarios.getId());

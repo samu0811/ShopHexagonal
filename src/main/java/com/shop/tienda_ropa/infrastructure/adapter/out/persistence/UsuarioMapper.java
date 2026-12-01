@@ -2,23 +2,23 @@ package com.shop.tienda_ropa.infrastructure.adapter.out.persistence;
 
 import org.springframework.stereotype.Component;
 
-import com.shop.tienda_ropa.domain.model.Usuarios;
+import com.shop.tienda_ropa.domain.model.Usuario;
 
 @Component
-public class UsuariosMapper {
+public class UsuarioMapper {
 
-    public Usuarios toDomain(UsuariosJpaEntity entity) {
+    public Usuario toDomain(UsuarioJpaEntity entity) {
         if (entity == null) {
             return null;
         }
-        return new Usuarios(entity.getId(), entity.getNombre(), entity.getDocumento(),entity.getEmail(), entity.getCelular());
+        return new Usuario(entity.getId(), entity.getNombre(), entity.getDocumento(),entity.getEmail(), entity.getCelular());
     }
 
-    public UsuariosJpaEntity toEntity(Usuarios usuarios){
+    public UsuarioJpaEntity toEntity(Usuario usuarios){
         if (usuarios==null) {
             return null;
         }
-        UsuariosJpaEntity entity=new UsuariosJpaEntity();
+        UsuarioJpaEntity entity=new UsuarioJpaEntity();
         entity.setId(usuarios.getId());
         entity.setNombre(usuarios.getNombre());
         entity.setDocumento(usuarios.getDocumento());

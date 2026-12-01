@@ -6,7 +6,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.shop.tienda_ropa.domain.exception.ReglaNegocioException;
-import com.shop.tienda_ropa.domain.port.in.UsuariosUseCase;
+import com.shop.tienda_ropa.domain.port.in.UsuarioUseCase;
 
 import jakarta.validation.Valid;
 
@@ -21,11 +21,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller 
 @RequestMapping("/usuarios")
-public class UsuariosController {
+public class UsuarioController {
 
-    private final UsuariosUseCase usuariosUseCase;
+    private final UsuarioUseCase usuariosUseCase;
 
-    public UsuariosController(UsuariosUseCase usuariosUseCase){
+    public UsuarioController(UsuarioUseCase usuariosUseCase){
         this.usuariosUseCase=usuariosUseCase;
     }
 
@@ -43,18 +43,18 @@ public class UsuariosController {
 
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
-        model.addAttribute("usuarios", new UsuariosForm());
+        model.addAttribute("usuarios", new UsuarioForm());
         return "usuarios/formulario";
     }
 
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
-        model.addAttribute("usuarios", UsuariosForm.desde(usuariosUseCase.buscarPorId(id)));
+        model.addAttribute("usuarios", UsuarioForm.desde(usuariosUseCase.buscarPorId(id)));
         return "usuarios/formulario";
     }
 
     @PostMapping("/guardar")
-    public String guardar(@Valid @ModelAttribute ("usuarios") UsuariosForm form, BindingResult result, RedirectAttributes redirect) {
+    public String guardar(@Valid @ModelAttribute ("usuarios") UsuarioForm form, BindingResult result, RedirectAttributes redirect) {
         if(result.hasErrors()){
             return "usuarios/formulario";
         }

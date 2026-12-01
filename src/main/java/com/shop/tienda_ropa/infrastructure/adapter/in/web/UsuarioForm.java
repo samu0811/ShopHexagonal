@@ -1,12 +1,12 @@
 package com.shop.tienda_ropa.infrastructure.adapter.in.web;
 
-import com.shop.tienda_ropa.domain.model.Usuarios;
+import com.shop.tienda_ropa.domain.model.Usuario;
 
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class UsuariosForm {
+public class UsuarioForm {
 
     private Long id;
 
@@ -26,8 +26,8 @@ public class UsuariosForm {
     @Size(max = 10, message = "el celular no puede superar 11 digitos")
     private String celular;
 
-    public static UsuariosForm desde(Usuarios usuarios){
-        UsuariosForm form = new UsuariosForm();
+    public static UsuarioForm desde(Usuario usuarios){
+        UsuarioForm form = new UsuarioForm();
         form.setId(usuarios.getId());
         form.setNombre(usuarios.getNombre());
         form.setDocumento(usuarios.getDocumento());
@@ -36,8 +36,8 @@ public class UsuariosForm {
         return form;
     }
 
-    public Usuarios aDominio(){
-        return new Usuarios(id,nombre,documento,email,celular);
+    public Usuario aDominio(){
+        return new Usuario(id,nombre,documento,email,celular);
     }
 
     public Long getId(){

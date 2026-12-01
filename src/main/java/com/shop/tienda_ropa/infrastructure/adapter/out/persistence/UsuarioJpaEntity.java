@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity 
 @Table(name = "usuarios")
-public class UsuariosJpaEntity {
+public class UsuarioJpaEntity {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,7 +26,7 @@ public class UsuariosJpaEntity {
     @Column(length = 250)
     private String email;
 
-    public UsuariosJpaEntity(){
+    public UsuarioJpaEntity(){
 
     }
 

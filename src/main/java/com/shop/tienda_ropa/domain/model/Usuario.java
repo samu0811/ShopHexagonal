@@ -1,6 +1,6 @@
 package com.shop.tienda_ropa.domain.model;
 
-public class Usuarios {
+public class Usuario {
 
     private Long id;
     private String nombre;
@@ -8,10 +8,10 @@ public class Usuarios {
     private String email;
     private String celular;
 
-    public Usuarios(){
+    public Usuario(){
 
     }
-    public Usuarios(Long id, String nombre,String documento,String email, String celular){
+    public Usuario(Long id, String nombre,String documento,String email, String celular){
         this.id=id;
         this.nombre=nombre;
         this.documento=documento;

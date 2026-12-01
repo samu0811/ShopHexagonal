@@ -6,33 +6,33 @@ import java.util.Optional;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
-import com.shop.tienda_ropa.domain.model.Usuarios;
-import com.shop.tienda_ropa.domain.port.out.UsuariosRepositoryPort;
+import com.shop.tienda_ropa.domain.model.Usuario;
+import com.shop.tienda_ropa.domain.port.out.UsuarioRepositoryPort;
 
 @Repository 
-public class UsuariosPersistenceAdapter implements UsuariosRepositoryPort{
+public class UsuarioPersistenceAdapter implements UsuarioRepositoryPort{
 
-    private final UsuariosJpaRepository jpaRepository;
-    private final UsuariosMapper mapper;
+    private final UsuarioJpaRepository jpaRepository;
+    private final UsuarioMapper mapper;
 
-    public UsuariosPersistenceAdapter(UsuariosJpaRepository jpaRepository, UsuariosMapper mapper){
+    public UsuarioPersistenceAdapter(UsuarioJpaRepository jpaRepository, UsuarioMapper mapper){
         this.jpaRepository=jpaRepository;
         this.mapper=mapper;
     }
 
     @Override 
-    public List<Usuarios> buscarTodos(){
+    public List<Usuario> buscarTodos(){
         return jpaRepository.findAll(Sort.by("nombre")).stream().map(mapper::toDomain).toList();
     }
 
     @Override 
-    public Optional<Usuarios> buscarPorId(Long id){
+    public Optional<Usuario> buscarPorId(Long id){
         return jpaRepository.findById(id).map(mapper::toDomain);
     }
 
     @Override 
-    public Usuarios guardar(Usuarios usuarios){
-        UsuariosJpaEntity guardar = jpaRepository.save(mapper.toEntity(usuarios));
+    public Usuario guardar(Usuario usuarios){
+        UsuarioJpaEntity guardar = jpaRepository.save(mapper.toEntity(usuarios));
         return mapper.toDomain(guardar);
     }
 
