@@ -56,7 +56,7 @@ public class ProductoJpaEntity {
         
     }
 
-    public Long gettId(){
+    public Long getId(){
         return id;
     }
 

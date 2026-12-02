@@ -3,6 +3,7 @@ package com.shop.tienda_ropa.infrastructure.adapter.in.web;
 import com.shop.tienda_ropa.domain.model.Usuario;
 
 import jakarta.persistence.Column;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -14,17 +15,23 @@ public class UsuarioForm {
     @Size(max=80,message="el nombre no puede exceder 80 caracteres")
     private String nombre;
 
+    @NotBlank(message = "El documento es obligatorio")
     @Size(max = 10, message = "El documento es obligatorio")
     @Column(nullable = false,unique = true)
     private String documento;
 
     @NotBlank( message = "El correo electronico es obligatorio")
-    @Size(max = 250, message = "El correo electronico no puede superar los 250 caracteres")
+    @Size(max = 250, message = "El correo electronico no puede superar 250 caracteres")
+    @Email (message = "El correo electronico no es valido")
     private String email;
 
     @NotBlank(message = "el celular es obligatorio")
-    @Size(max = 10, message = "el celular no puede superar 11 digitos")
+    @Size(max = 10, message = "el celular no puede superar 10 digitos")
     private String celular;
+
+    @NotBlank (message = "la contraseña es obligatoria")
+    @Size(max = 100, message = "la contraseña no puede superar 100 caracteres")
+    private String password;
 
     public static UsuarioForm desde(Usuario usuarios){
         UsuarioForm form = new UsuarioForm();
@@ -33,11 +40,12 @@ public class UsuarioForm {
         form.setDocumento(usuarios.getDocumento());
         form.setEmail(usuarios.getEmail());
         form.setCelular(usuarios.getCelular());
+        form.setPassword(usuarios.getPassword());
         return form;
     }
 
     public Usuario aDominio(){
-        return new Usuario(id,nombre,documento,email,celular);
+        return new Usuario(id,nombre,documento,email,celular, password);
     }
 
     public Long getId(){
@@ -73,6 +81,13 @@ public class UsuarioForm {
     }
     public void setCelular(String celular){
         this.celular=celular;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+    public void setPassword(String password){
+        this.password=password;
     }
 
 }

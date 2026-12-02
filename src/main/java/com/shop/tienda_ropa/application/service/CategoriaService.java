@@ -9,7 +9,9 @@ import com.shop.tienda_ropa.domain.port.in.CategoriaUseCase;
 import com.shop.tienda_ropa.domain.port.out.CategoriaRepositoryPort;
 import com.shop.tienda_ropa.domain.port.out.ProductoRepositoryPort;
 
+import jakarta.transaction.Transactional;
 
+@Transactional(Transactional.TxType.SUPPORTS)
 public class CategoriaService implements CategoriaUseCase {
 
     private final CategoriaRepositoryPort categoriaRepository;
@@ -32,7 +34,10 @@ public class CategoriaService implements CategoriaUseCase {
     }
 
     @Override 
+    @Transactional 
     public Categoria guardar(Categoria categoria){
+        categoria.normalizarYValidar();
+
         boolean duplicada = categoria.getId() == null
             ? categoriaRepository.existePorNombre(categoria.getNombre())
             : categoriaRepository.existePorNombreExcluyendoId(categoria.getNombre(), categoria.getId());
@@ -44,6 +49,7 @@ public class CategoriaService implements CategoriaUseCase {
     }
 
     @Override 
+    @Transactional
     public void eliminar(Long id){
         buscarPorId(id);
 

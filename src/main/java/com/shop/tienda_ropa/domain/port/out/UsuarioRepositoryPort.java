@@ -9,9 +9,12 @@ public interface UsuarioRepositoryPort {
 
     List<Usuario> buscarTodos();
     Optional<Usuario> buscarPorId(Long id);
+    Optional<Usuario> buscarPorEmail(String email);
     Usuario guardar(Usuario usuarios);
     void eliminarPorId(Long id);
 
     boolean existePorDocumento(String documento);
     boolean existePorDocumentoExcluyendoId(String documento, Long id);
+    boolean existePorEmail(String email);
+    boolean existePorEmailExcluyendoId(String email, Long id);
 }

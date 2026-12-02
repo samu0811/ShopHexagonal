@@ -18,7 +18,7 @@ public class ProductoMapper {
             return null;
         }
         Producto producto =new Producto();
-        producto.setId(entity.gettId());
+        producto.setId(entity.getId());
         producto.setCodigo(entity.getCodigo());
         producto.setNombre(entity.getNombre());
         producto.setDescripcion(entity.getDescripcion());

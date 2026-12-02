@@ -11,7 +11,7 @@ public class UsuarioMapper {
         if (entity == null) {
             return null;
         }
-        return new Usuario(entity.getId(), entity.getNombre(), entity.getDocumento(),entity.getEmail(), entity.getCelular());
+        return new Usuario(entity.getId(), entity.getNombre(), entity.getDocumento(),entity.getEmail(), entity.getCelular(), entity.getPassword());
     }
 
     public UsuarioJpaEntity toEntity(Usuario usuarios){
@@ -24,6 +24,7 @@ public class UsuarioMapper {
         entity.setDocumento(usuarios.getDocumento());
         entity.setEmail(usuarios.getEmail());
         entity.setCelular(usuarios.getCelular());
+        entity.setPassword(usuarios.getPassword());
         return entity;
     }
 }

@@ -63,7 +63,7 @@ public class ProductoController {
             try {
                 boolean esNuevo = form.getId() == null;
                 productoUseCase.guardar(form.aDominio());
-                redirect.addFlashAttribute("mensaje",
+                redirect.addFlashAttribute("mesaje",
                         esNuevo ? "Producto creado correctamente" : "Producto actualizado correctamente");
                 return "redirect:/productos";
             } catch (ReglaNegocioException e) {

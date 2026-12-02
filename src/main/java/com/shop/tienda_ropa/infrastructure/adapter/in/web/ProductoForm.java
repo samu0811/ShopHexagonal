@@ -28,7 +28,7 @@ public class ProductoForm {
     private String descripcion;
 
     @NotBlank(message = "la marca es obligatoria")
-    @Size(max = 60, message = "La marca no puede superar los 60 caracteres")
+    @Size(max = 150, message = "La marca no puede superar los 60 caracteres")
     private String marca;
 
     @NotNull(message = "El precio es obligatorio")
@@ -89,6 +89,9 @@ public class ProductoForm {
         Categoria categoria = new Categoria();
         categoria.setId(categoriaId);
         producto.setCategoria(categoria);
+        if(categoriaId!=null){
+           producto.setCategoria(Categoria.conId(categoriaId));
+        }
         return producto;
     }
 

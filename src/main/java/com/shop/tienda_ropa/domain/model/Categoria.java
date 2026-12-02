@@ -16,10 +16,39 @@ public class Categoria {
         this.descripcion = descripcion;
     }
 
+    public static Categoria conId(Long id){
+        Categoria categoria = new Categoria();
+        categoria.setId(id);
+        return categoria;
+    }
+
+    private String limpiarTexto(String texto){
+        if(texto == null){
+            return null;
+        }
+        String limpio = texto.trim();
+        return limpio.isEmpty() ? null : limpio;
+    }
+
+    public void normalizarYValidar(){
+        this.nombre=limpiarTexto(this.nombre);
+        this.descripcion=limpiarTexto(this.descripcion);
+
+        if(this.nombre == null){
+            throw new IllegalArgumentException("El nombre de la categoria no puede ser nulo o vacio");
+        }
+        if(this.nombre.length() > 80){
+            throw new IllegalArgumentException("El nombre de la categoria no puede tener mas de 80 caracteres");
+        }
+        if(this.descripcion != null && this.descripcion.length() > 250){
+            throw new IllegalArgumentException("La descripcion de la categoria no puede tener mas de 250 caracteres");
+        }
+    }
+
     public Long getId(){
         return id;
     }
-    public void setId(long id){
+    public void setId(Long id){
         this.id = id;
     }
 

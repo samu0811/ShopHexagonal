@@ -1,5 +1,7 @@
 package com.shop.tienda_ropa.infrastructure.adapter.in.web;
 
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,6 +21,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 
+
+
 @Controller 
 @RequestMapping("/usuarios")
 public class UsuarioController {
@@ -29,10 +33,16 @@ public class UsuarioController {
         this.usuariosUseCase=usuariosUseCase;
     }
 
+   
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("usuarios", usuariosUseCase.listar());
         return "usuarios/listar";
+    }
+
+     @GetMapping("/login")
+    public String login() {
+        return "usuarios/login";
     }
 
     @GetMapping("/{id}")
@@ -54,7 +64,9 @@ public class UsuarioController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(@Valid @ModelAttribute ("usuarios") UsuarioForm form, BindingResult result, RedirectAttributes redirect) {
+    public String guardar(@Valid @ModelAttribute ("usuarios") UsuarioForm form, 
+    BindingResult result, RedirectAttributes redirect, Authentication authentication){ 
+        
         if(result.hasErrors()){
             return "usuarios/formulario";
         }
@@ -69,9 +81,17 @@ public class UsuarioController {
             }
             return "usuarios/formulario";
         }
-        redirect.addFlashAttribute("mensaje",esNuevo? "Usuario creado correctamente":"Usuario actualizado correctamente");
+
+        boolean esVisitante = authentication == null || authentication instanceof AnonymousAuthenticationToken;
+        if(esNuevo && esVisitante){
+            redirect.addFlashAttribute("mensaje","Usuario creado correctamente, ahora puede iniciar sesión");
+            return "redirect:/usuarios/login";
+        }
+        
+        redirect.addFlashAttribute("mesaje",esNuevo? "Usuario creado correctamente":"Usuario actualizado correctamente");
         return "redirect:/usuarios";
     }
+    
 
     @PostMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id, RedirectAttributes redirect){

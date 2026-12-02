@@ -34,6 +34,7 @@
             <td th:text="${p.marca}"></td>
             <td th:text="${p.talla}"></td>
             <td th:text="${p.color}"></td>
+        
             <td th:text="${#numbers.formatDecimal(p.precio, 1, 'POINT', 3, 'COMMA')}"></td>
             <td>
                 <span th:if="${p.cantidadDisponible > 0}" th:text="${p.cantidadDisponible}"></span>

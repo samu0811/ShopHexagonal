@@ -13,7 +13,7 @@ public class CategoriaForm {
     @Size(max = 80, message = "El nombre no puede superar los 80 caracteres")
     private String nombre;
 
-    @Size(max = 255, message = "La descripción no puede superar los 255 caracteres")
+    @Size(max = 250, message = "La descripción no puede superar los 250 caracteres")
     private String descripcion;
 
     public static CategoriaForm desde(Categoria categoria) {

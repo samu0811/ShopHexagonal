@@ -30,6 +30,11 @@ public class UsuarioPersistenceAdapter implements UsuarioRepositoryPort{
         return jpaRepository.findById(id).map(mapper::toDomain);
     }
 
+    @Override
+    public Optional<Usuario> buscarPorEmail(String email){
+        return jpaRepository.findByEmail(email).map(mapper::toDomain);
+    }
+
     @Override 
     public Usuario guardar(Usuario usuarios){
         UsuarioJpaEntity guardar = jpaRepository.save(mapper.toEntity(usuarios));
@@ -49,5 +54,15 @@ public class UsuarioPersistenceAdapter implements UsuarioRepositoryPort{
     @Override 
     public boolean existePorDocumentoExcluyendoId(String documento,Long id){
         return jpaRepository.existsByDocumentoAndIdNot(documento, id);
+    }
+
+    @Override
+    public boolean existePorEmail(String email){
+        return jpaRepository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existePorEmailExcluyendoId(String email,Long id){
+        return jpaRepository.existsByEmailAndIdNot(email, id);
     }
 }

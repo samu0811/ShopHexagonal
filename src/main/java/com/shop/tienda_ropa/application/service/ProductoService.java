@@ -10,6 +10,9 @@ import com.shop.tienda_ropa.domain.port.in.ProductoUseCase;
 import com.shop.tienda_ropa.domain.port.out.CategoriaRepositoryPort;
 import com.shop.tienda_ropa.domain.port.out.ProductoRepositoryPort;
 
+import jakarta.transaction.Transactional;
+
+@Transactional(Transactional.TxType.SUPPORTS)
 public class ProductoService implements ProductoUseCase {
 
     private final CategoriaRepositoryPort categoriaRepository;
@@ -37,6 +40,7 @@ public class ProductoService implements ProductoUseCase {
     }
 
     @Override 
+    @Transactional 
     public Producto guardar(Producto producto){
         Long categoriaId = producto.getCategoria() != null
             ? producto.getCategoria().getId() :null;
@@ -61,6 +65,7 @@ public class ProductoService implements ProductoUseCase {
     }
 
     @Override 
+    @Transactional 
     public void eliminar(Long id){
         buscarPorId(id);
         productoRepository.eliminarPorId(id);

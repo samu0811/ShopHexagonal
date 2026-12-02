@@ -10,6 +10,7 @@ import com.shop.tienda_ropa.domain.port.in.CategoriaUseCase;
 import com.shop.tienda_ropa.domain.port.in.ProductoUseCase;
 import com.shop.tienda_ropa.domain.port.in.UsuarioUseCase;
 import com.shop.tienda_ropa.domain.port.out.CategoriaRepositoryPort;
+import com.shop.tienda_ropa.domain.port.out.EncriptadorPasswordPort;
 import com.shop.tienda_ropa.domain.port.out.ProductoRepositoryPort;
 import com.shop.tienda_ropa.domain.port.out.UsuarioRepositoryPort;
 
@@ -27,9 +28,10 @@ public class BeanConfiguration {
         return new ProductoService(categoriaRepository, productoRepository);
     }
 
+
     @Bean 
-    public UsuarioUseCase usuariosUseCase(UsuarioRepositoryPort usuariosRepository){
-        return new UsuarioService(usuariosRepository);
+    public UsuarioUseCase usuarioUseCase(UsuarioRepositoryPort usuarioRepository, EncriptadorPasswordPort encriptadorPassword){
+        return new UsuarioService(usuarioRepository, encriptadorPassword);
     }
 
 }

@@ -26,6 +26,9 @@ public class UsuarioJpaEntity {
     @Column(length = 250)
     private String email;
 
+    @Column (nullable = false, length = 100)
+    private String password;
+
     public UsuarioJpaEntity(){
 
     }
@@ -65,7 +68,12 @@ public class UsuarioJpaEntity {
         this.email = email;
     }
 
-    
+    public String getPassword() {
+        return password;
+    }
+    public void setPassword(String password) {
+        this.password = password;
+    }
     
     
 }
