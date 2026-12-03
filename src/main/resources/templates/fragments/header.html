@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
+<body>
+
+<header th:fragment="header" class="bg-dark text-white shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-2">
+        <div class="container">
+            <!-- 1. Izquierda: Nombre de la empresa (cámbialo aquí cuando elijas el nombre definitivo) -->
+            <a style="color:rgb(69, 188, 231)"class="navbar-brand fw-bold fs-4  me-4" th:href="@{/}">
+                MiTiendaRopa
+            </a>
+
+            <!-- Botón menú para pantallas pequeñas / celulares -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTienda">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarTienda">
+                <!-- 2. Centro: Barra de búsqueda de productos -->
+                <form th:action="@{/}" method="get" class="d-flex flex-grow-1 mx-lg-4 my-2 my-lg-0">
+                    <div class="input-group">
+                        <input type="text"
+                               name="q"
+                               th:value="${busqueda}"
+                               class="form-control"
+                               placeholder="Buscar prendas, marcas o códigos...">
+                        <a th:if="${busqueda != null && !busqueda.isBlank()}"
+                           th:href="@{/}"
+                           class="btn btn-outline-secondary bg-white text-dark"
+                           title="Limpiar búsqueda">
+                            ✕
+                        </a>
+                        <button style="background-color:rgb(69, 188, 231)" type="submit" class="btn  fw-semibold px-4">
+                            Buscar
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 3. Derecha: Carrito y botones de Iniciar sesión / Registrarse -->
+                <div class="d-flex align-items-center gap-2 ms-lg-auto mt-2 mt-lg-0">
+                    <!-- Botón Carrito -->
+                    <a th:href="@{/carrito}" class="btn btn-outline-info btn-sm fw-semibold position-relative px-3">
+                        Carrito
+                        <span class="badge bg-info text-dark ms-1"
+                              th:text="${cantidadCarrito != null ? cantidadCarrito : 0}">
+                            0
+                        </span>
+                    </a>
+
+                    <!-- Cuando NO ha iniciado sesión -->
+                    <div sec:authorize="isAnonymous()" class="d-flex gap-2">
+                        <a th:href="@{/usuarios/login}" class="btn btn-outline-light btn-sm px-3">
+                            Iniciar sesión
+                        </a>
+                        <a th:href="@{/usuarios/nuevo}" class="btn btn-info btn-sm px-3 fw-semibold">
+                            Registrarse
+                        </a>
+                    </div>
+
+                    <!-- Cuando YA inició sesión -->
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-2">
+                        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="btn btn-outline-info btn-sm">
+                            Admin
+                        </a>
+                        <span class="small text-light d-none d-xl-inline" sec:authentication="name">
+                            usuario@correo.com
+                        </span>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Salir
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+</body>
+</html>

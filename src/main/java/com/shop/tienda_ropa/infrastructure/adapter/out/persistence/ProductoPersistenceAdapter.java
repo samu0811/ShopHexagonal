@@ -31,6 +31,11 @@ public class ProductoPersistenceAdapter implements ProductoRepositoryPort{
     }
 
     @Override 
+    public List<Producto> buscarPorTermino(String termino){
+        return jpaRepository.buscarPorTermino(termino).stream().map(mapper::toDomain).toList();
+    }
+
+    @Override 
     public Optional<Producto> buscarPorId(Long id){
         return jpaRepository.findById(id).map(mapper::toDomain);
     }

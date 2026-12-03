@@ -1,7 +1,11 @@
 package com.shop.tienda_ropa.infrastructure.adapter.out.persistence;
 
+import com.shop.tienda_ropa.domain.model.Rol;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -29,10 +33,20 @@ public class UsuarioJpaEntity {
     @Column (nullable = false, length = 100)
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Rol rol;
+
     public UsuarioJpaEntity(){
 
     }
 
+    public Rol getRol(){
+        return rol;
+    }
+    public void setRol(Rol rol){
+        this.rol=rol;
+    }
     public Long getId() {
         return id;
     }

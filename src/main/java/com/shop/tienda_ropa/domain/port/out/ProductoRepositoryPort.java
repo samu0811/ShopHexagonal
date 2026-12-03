@@ -11,6 +11,8 @@ public interface ProductoRepositoryPort {
 
     List<Producto> buscarPorCategoriaId(Long categoriaId);
 
+    List<Producto> buscarPorTermino(String termino);
+
     Optional<Producto> buscarPorId(Long id);
 
     Producto guardar(Producto producto);

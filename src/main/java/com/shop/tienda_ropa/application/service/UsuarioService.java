@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.shop.tienda_ropa.domain.exception.RecursoNoEncontradoException;
 import com.shop.tienda_ropa.domain.exception.ReglaNegocioException;
+import com.shop.tienda_ropa.domain.model.Rol;
 import com.shop.tienda_ropa.domain.model.Usuario;
 import com.shop.tienda_ropa.domain.port.in.UsuarioUseCase;
 import com.shop.tienda_ropa.domain.port.out.EncriptadorPasswordPort;
@@ -54,8 +55,12 @@ public class UsuarioService implements UsuarioUseCase{
         
         if(usuarios.getId() == null){
             usuarios.setPassword(encriptadorPassword.encriptar(usuarios.getPassword()));
+            if(usuarios.getRol() == null){
+                usuarios.setRol(Rol.USER);
+            }
         }else{
             Usuario existente = buscarPorId(usuarios.getId());
+            usuarios.setRol(existente.getRol());
             if(usuarios.getPassword() == null || usuarios.getPassword().isBlank()){
                 usuarios.setPassword(existente.getPassword());
             }else{

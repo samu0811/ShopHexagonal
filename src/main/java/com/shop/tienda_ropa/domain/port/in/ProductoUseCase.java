@@ -8,6 +8,7 @@ public interface ProductoUseCase {
 
     List<Producto> listar();
     List<Producto> listarPorCategoria(Long categoriaId);
+    List<Producto> buscarPorTermino(String termino);
     Producto buscarPorId(Long id);
     Producto guardar(Producto producto);
     void eliminar(Long id);

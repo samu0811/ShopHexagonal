@@ -14,17 +14,24 @@ public class Usuario {
     private String email;
     private String celular;
     private String password;
+    private Rol rol;
 
     public Usuario(){
 
     }
+
     public Usuario(Long id, String nombre,String documento,String email, String celular, String password){
+        this(id,nombre,documento,email,celular,password,Rol.USER);
+    }
+
+    public Usuario(Long id, String nombre,String documento,String email, String celular, String password,Rol rol){
         this.id=id;
         this.nombre=nombre;
         this.documento=documento;
         this.email=email;
         this.celular=celular;
         this.password=password;
+        this.rol=rol != null? rol:Rol.USER;
     }
 
     public void normalizarYValidar(){
@@ -35,6 +42,9 @@ public class Usuario {
         this.password = limpiarTexto(this.password);
         if(this.email != null){
             this.email = this.email.toLowerCase();
+        }
+        if(this.rol == null){
+            this.rol = Rol.USER;
         }
         if(this.nombre == null || this.nombre.length() >80){
             throw new ReglaNegocioException("nombre","El nombre es obligatorio y no debe superar los 80 caracteres");
@@ -106,6 +116,13 @@ public class Usuario {
     }
     public void setPassword(String password){
         this.password=password;
+    }
+    public Rol getRol(){
+        return rol;
+    }
+
+    public void setRol(Rol rol){
+        this.rol=rol;
     }
 
 }

@@ -34,6 +34,14 @@ public class ProductoService implements ProductoUseCase {
     }
 
     @Override 
+    public List<Producto> buscarPorTermino(String termino){
+        if(termino==null || termino.isBlank()){
+            return productoRepository.buscarTodos();
+        }
+        return productoRepository.buscarPorTermino(termino.trim());
+    }
+
+    @Override 
     public Producto buscarPorId(Long id){
         return productoRepository.buscarPorId(id).orElseThrow(()->new RecursoNoEncontradoException(
             "No se encontro el producto por el id "+id));
