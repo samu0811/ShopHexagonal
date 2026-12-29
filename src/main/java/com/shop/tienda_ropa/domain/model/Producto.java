@@ -35,10 +35,16 @@ public class Producto {
         if(cantidad <= 0){
             throw new ReglaNegocioException("CantidadDisponible","La cantidad a descontar debe ser mayor a cero");
         }
-        if(stockSuficiente(cantidad)){
+        if(!stockSuficiente(cantidad)){
             throw new  ReglaNegocioException("cantidadDisponible","Stock insuficiente para  el producto" + this.nombre);
         }
         this.cantidadDisponible -= cantidad;
+    }
+
+    public void devolverStock(Integer cantidad){
+        if(cantidad>0){
+            this.cantidadDisponible += cantidad;
+        }
     }
 
     public void ReponerStock(Integer cantidad){

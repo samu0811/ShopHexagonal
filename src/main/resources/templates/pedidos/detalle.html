@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Pedido #' + ${pedido.id}">Detalle del Pedido</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container py-5">
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4">
+                        <div>
+                            <h1 class="h4 fw-bold mb-1" th:text="'Pedido #' + ${pedido.id}">Pedido #1</h1>
+                            <p class="text-muted small mb-0">
+                                Fecha: <span th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span>
+                            </p>
+                        </div>
+                        <span class="badge fs-6"
+                              th:classappend="${pedido.estado.name() == 'CANCELADO'} ? 'bg-danger' : (${pedido.estado.name() == 'ENTREGADO'} ? 'bg-success' : 'bg-primary')"
+                              th:text="${pedido.estado}">PAGADO</span>
+                    </div>
+
+                    <div class="row g-3 mb-4 small">
+                        <div class="col-md-6">
+                            <div class="text-muted">Cliente</div>
+                            <strong th:text="${pedido.usuario.nombre}">Nombre</strong>
+                            <div class="text-muted" th:text="${pedido.usuario.email}">correo@ejemplo.com</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text-muted">Dirección de entrega</div>
+                            <strong th:text="${pedido.direccionEnvio}">Calle 123</strong>
+                            <div class="text-muted" th:text="${pedido.ciudad}">Ciudad</div>
+                            <div class="mt-1">Pago: <strong th:text="${pedido.metodoPago}">PSE</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Prenda</th>
+                                    <th>Precio unitario</th>
+                                    <th>Cantidad</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="det : ${pedido.detalles}">
+                                    <td>
+                                        <strong th:text="${det.producto.nombre}">Camiseta</strong>
+                                        <div class="small text-muted">
+                                            Talla: <span th:text="${det.producto.talla}">M</span> ·
+                                            Color: <span th:text="${det.producto.color}">Negro</span>
+                                        </div>
+                                    </td>
+                                    <td>$ <span th:text="${#numbers.formatDecimal(det.precioUnitario, 1, 'POINT', 2, 'COMMA')}"></span></td>
+                                    <td th:text="${det.cantidad}">1</td>
+                                    <td class="text-end fw-semibold">
+                                        $ <span th:text="${#numbers.formatDecimal(det.subtotal, 1, 'POINT', 2, 'COMMA')}"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/pedidos/mis-compras}" class="btn btn-outline-secondary btn-sm">Mis compras</a>
+                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/pedidos}" class="btn btn-outline-dark btn-sm">Volver a pedidos Admin</a>
+                        </div>
+                        <div class="h4 fw-bold mb-0">
+                            Total pagado: <span class="text-primary">$ <span th:text="${#numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}"></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
